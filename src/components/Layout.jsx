@@ -40,7 +40,7 @@ function Header() {
   ));
 
   return (
-    <header className={scrolled ? 'site-header scrolled' : 'site-header'}>
+    <header className={`site-header${scrolled ? ' scrolled' : ''}${!scrolled && pathname === '/' ? ' on-dark' : ''}`}>
       <div className="bar">
         <Logo />
         <nav className="nav" aria-label="Main">

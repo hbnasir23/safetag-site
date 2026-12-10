@@ -5,7 +5,7 @@ import HowItWorks from '../components/HowItWorks.jsx';
 import Marquee from '../components/Marquee.jsx';
 import RollingGallery from '../components/RollingGallery.jsx';
 import RouteMap from '../components/RouteMap.jsx';
-import SosPulse from '../components/SosPulse.jsx';
+import HeroStage from '../components/HeroStage.jsx';
 import { usePageTitle, useReveal } from '../hooks.js';
 
 const NUMBERS = [
@@ -72,35 +72,46 @@ export default function Home() {
   return (
     <>
       <section className="hero">
+        <svg className="hero-map" aria-hidden="true" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice">
+          <g stroke="#ffffff" strokeOpacity="0.06" strokeWidth="10" strokeLinecap="round">
+            <path d="M-20 150H1460M-20 330H1460M-20 520H1460M-20 700H1460" />
+            <path d="M160 -20V840M420 -20V840M700 -20V840M960 -20V840M1230 -20V840" />
+            <path d="M-20 780L560 -20M900 840L1460 260" strokeWidth="14" />
+          </g>
+          <path
+            className="hero-route"
+            d="M700 860 L700 700 L960 700 L960 520 L1230 520 L1230 150 L1460 150"
+            pathLength="1"
+          />
+        </svg>
         <div className="wrap">
           <div className="hero-copy">
-            <p className="kicker">Personal GPS tracker with a built-in SOS button</p>
+            <p className="hero-pill">
+              <span className="live-dot" /> Keychain-size GPS tracker with a built-in SOS button
+            </p>
             <h1>
               Help, <em>one press</em> away.
             </h1>
             <p className="lead">
-              SafeTag is a keychain-size wearable, and an app, that shares your live location with the people you
-              trust and sends them an SOS with one press. No unlocking your phone, no typing, no explaining where you
-              are.
+              SafeTag shares your live location with the people you trust and, with one press, sends them an SOS.
+              No unlocking your phone, no typing, no explaining where you are.
             </p>
             <div className="actions">
-              <a className="button" href="#watch">
-                Watch the videos
+              <a className="button" href="#how">
+                See how it works
               </a>
-              <a className="button outline" href="#how">
-                How it works
+              <a className="button ghost" href="#watch">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+                Watch the film
               </a>
             </div>
+            <ul className="hero-facts">
+              <li><b>Own SIM</b> no phone needed</li>
+              <li><b>Live GPS</b> every few seconds</li>
+              <li><b>Silent SOS</b> hold for 3 s</li>
+            </ul>
           </div>
-          <figure className="hero-art">
-            <img src="/img/hero.jpg" alt="A woman standing outdoors, looking at her phone" width="1400" height="933" />
-            <div className="hero-device">
-              <SosPulse />
-            </div>
-            <div className="hero-chip">
-              <span className="live-dot" /> Live location shared with 3 contacts
-            </div>
-          </figure>
+          <HeroStage />
         </div>
       </section>
 
