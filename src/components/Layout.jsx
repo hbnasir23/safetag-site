@@ -19,10 +19,19 @@ function Logo() {
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { pathname, hash } = useLocation();
 
   // Any navigation closes the phone menu.
   useEffect(() => setOpen(false), [pathname, hash]);
+
+  // Past the top of the page the bar shrinks into a floating pill, with a little wobble.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const links = NAV.map((n) => (
     <NavLink key={n.to} to={n.to} end={n.end}>
@@ -31,8 +40,8 @@ function Header() {
   ));
 
   return (
-    <header className="site-header">
-      <div className="wrap">
+    <header className={scrolled ? 'site-header scrolled' : 'site-header'}>
+      <div className="bar">
         <Logo />
         <nav className="nav" aria-label="Main">
           {links}
@@ -69,7 +78,7 @@ function Footer() {
         <div className="cols">
           <div>
             <Logo />
-            <p>A wearable and an app that send an SOS and your live location to the people you trust.</p>
+            <p>A keychain-size GPS tracker with a built-in SOS button, and an app. Your live location and your SOS reach the people you trust.</p>
           </div>
           <div>
             <h4>Product</h4>

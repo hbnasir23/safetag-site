@@ -1,20 +1,22 @@
+import CountUp from '../components/CountUp.jsx';
 import DeviceDrawing from '../components/DeviceDrawing.jsx';
 import Faq from '../components/Faq.jsx';
-import { usePageTitle } from '../hooks.js';
+import HowItWorks from '../components/HowItWorks.jsx';
+import Marquee from '../components/Marquee.jsx';
+import RollingGallery from '../components/RollingGallery.jsx';
+import RouteMap from '../components/RouteMap.jsx';
+import SosPulse from '../components/SosPulse.jsx';
+import { usePageTitle, useReveal } from '../hooks.js';
 
 const NUMBERS = [
-  ['1 press', 'to call for help'],
-  ['3 seconds', 'hold for a silent SOS'],
-  ['45 seconds', 'off your route before contacts are told'],
-  ['25 metres', 'the tightest route alert zone'],
+  [1, 'press', 'to send an SOS and your location'],
+  [3, 'seconds', 'hold for a silent SOS'],
+  [45, 'seconds', 'off your route before contacts are told'],
+  [25, 'metres', 'the tightest route alert zone'],
 ];
 
-const HOW = [
-  ['You press', 'On the SafeTag wearable, or the SOS button in the app. Press twice for an alarm, or hold for a silent alert.'],
-  ['SafeTag sends', 'The alert and your position reach our server over the mobile network in about two seconds.'],
-  ['Contacts are alerted', 'Their phones ring like a call and open a live map of where you are.'],
-  ['It keeps trying', "If the first person doesn't respond, the next person in your list is alerted, and so on."],
-];
+const AUDIENCES = ['Students', 'Delivery riders', 'Commuters', 'Field workers', 'Elderly parents', 'Children', 'Night-shift staff', 'Solo travellers'];
+const CREDITS = ['NED University of Engineering & Technology', 'Ignite SPARK: concept approved', 'ICE Business Challenge 3.0', 'Built and tested in Karachi'];
 
 const SPECS = [
   ['Own SIM', 'Sends alerts, and can call your contacts, with no phone involved.'],
@@ -47,23 +49,10 @@ const QUESTIONS = [
   },
 ];
 
-function Steps({ items }) {
-  return (
-    <ol className="steps">
-      {items.map(([title, text]) => (
-        <li key={title}>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 /** A photograph beside a block of text; `flip` puts the photo on the right. */
 function Row({ photo, alt, flip = false, kicker, title, children }) {
   return (
-    <div className={flip ? 'row flip' : 'row'}>
+    <div className={flip ? 'row flip reveal' : 'row reveal'}>
       <div className="row-photo">
         <img src={photo} alt={alt} width="1200" height="800" loading="lazy" />
       </div>
@@ -78,38 +67,51 @@ function Row({ photo, alt, flip = false, kicker, title, children }) {
 
 export default function Home() {
   usePageTitle('SafeTag: help, one press away');
+  useReveal();
 
   return (
     <>
       <section className="hero">
         <div className="wrap">
-          <div>
-            <p className="kicker">Personal safety, wearable and app</p>
+          <div className="hero-copy">
+            <p className="kicker">Personal GPS tracker with a built-in SOS button</p>
             <h1>
               Help, <em>one press</em> away.
             </h1>
             <p className="lead">
-              SafeTag sends an SOS and your live location to the people you trust. No unlocking your phone, no typing,
-              no explaining where you are.
+              SafeTag is a keychain-size wearable, and an app, that shares your live location with the people you
+              trust and sends them an SOS with one press. No unlocking your phone, no typing, no explaining where you
+              are.
             </p>
             <div className="actions">
               <a className="button" href="#watch">
                 Watch the videos
               </a>
+              <a className="button outline" href="#how">
+                How it works
+              </a>
             </div>
           </div>
-          <figure>
+          <figure className="hero-art">
             <img src="/img/hero.jpg" alt="A woman standing outdoors, looking at her phone" width="1400" height="933" />
+            <div className="hero-device">
+              <SosPulse />
+            </div>
+            <div className="hero-chip">
+              <span className="live-dot" /> Live location shared with 3 contacts
+            </div>
           </figure>
         </div>
       </section>
 
-      <section style={{ paddingTop: 0, borderTop: 0 }}>
+      <section className="numbers-section">
         <div className="wrap">
           <div className="numbers">
-            {NUMBERS.map(([figure, label]) => (
-              <div key={figure}>
-                <b>{figure}</b>
+            {NUMBERS.map(([n, unit, label]) => (
+              <div key={label}>
+                <b>
+                  <CountUp to={n} /> {unit}
+                </b>
                 <span>{label}</span>
               </div>
             ))}
@@ -117,36 +119,45 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="watch" className="band">
-        <div className="wrap">
-          <p className="kicker" style={{ color: '#8b92a0' }}>
-            Watch
-          </p>
-          <h2>See what SafeTag does.</h2>
-          <div className="videos">
-            <figure>
-              <video controls preload="none" poster="/video/film-poster.jpg" src="/video/safetag-film.mp4" />
-              <figcaption>
-                <b>Why SafeTag exists</b>
-                <span>One minute. A dramatised film made with AI-generated scenes, using real screens from our app.</span>
-              </figcaption>
-            </figure>
-            <figure>
-              <video controls preload="none" poster="/video/explainer-poster.jpg" src="/video/safetag-explainer.mp4" />
-              <figcaption>
-                <b>How it works</b>
-                <span>One minute. From the button press to your family's phone.</span>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
+      <div className="marquee-band" aria-label="Made for">
+        <Marquee items={AUDIENCES} speed={38} />
+      </div>
 
       <section id="how" className="tint">
         <div className="wrap">
           <p className="kicker">How it works</p>
           <h2>From one press to people on their way.</h2>
-          <Steps items={HOW} />
+          <HowItWorks />
+        </div>
+      </section>
+
+      <section id="tracking">
+        <div className="wrap">
+          <div className="row flip track-row reveal">
+            <div className="row-photo">
+              <RouteMap />
+            </div>
+            <div>
+              <p className="kicker">Live tracking</p>
+              <h2>They see where you are, not where you were.</h2>
+              <p>
+                SafeTag is a GPS tracker first. Your contacts follow you on a map as you move, with the path you've
+                taken, during an SOS or a journey you share. With the wearable, a contact you've allowed can also ask
+                it for its position at any time.
+              </p>
+              <ul>
+                <li>
+                  <strong>Plan a route</strong> and contacts are told if you leave it for 45 seconds.
+                </li>
+                <li>
+                  <strong>Safe zones</strong> like home and university send a quiet notice when you arrive or leave.
+                </li>
+                <li>
+                  <strong>Its own GPS and SIM</strong>, so the wearable keeps reporting when your phone can't.
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -177,18 +188,6 @@ export default function Home() {
 
           <Row
             flip
-            photo="/img/map.jpg"
-            alt="A hand holding a phone that shows a map"
-            kicker="Live location"
-            title="They see where you are, not where you were."
-          >
-            <p>
-              During an alert your contacts follow you on a map as you move, along with the path you've taken. With the
-              wearable, a contact you've allowed can also ask it for its position at any time.
-            </p>
-          </Row>
-
-          <Row
             photo="/img/campus-walk.jpg"
             alt="Students walking across a campus"
             kicker="Journeys and safe zones"
@@ -206,7 +205,6 @@ export default function Home() {
           </Row>
 
           <Row
-            flip
             photo="/img/call.jpg"
             alt="A woman smiling while talking on the phone"
             kicker="Trusted contacts"
@@ -220,9 +218,51 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="band app-band">
+        <div className="wrap">
+          <div className="app-head">
+            <div>
+              <p className="kicker" style={{ color: '#8b92a0' }}>
+                The app
+              </p>
+              <h2>Real screens from the SafeTag app.</h2>
+            </div>
+            <p className="lead">
+              Android today, in private testing. Your phone works as the SafeTag until the wearable arrives.
+            </p>
+          </div>
+          <RollingGallery />
+        </div>
+      </section>
+
+      <section id="watch" className="band watch-band">
+        <div className="wrap">
+          <p className="kicker" style={{ color: '#8b92a0' }}>
+            Watch
+          </p>
+          <h2>See what SafeTag does.</h2>
+          <div className="videos">
+            <figure>
+              <video controls preload="none" poster="/video/film-poster.jpg" src="/video/safetag-film.mp4" />
+              <figcaption>
+                <b>Why SafeTag exists</b>
+                <span>One minute. A dramatised film made with AI-generated scenes, using real screens from our app.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <video controls preload="none" poster="/video/explainer-poster.jpg" src="/video/safetag-explainer.mp4" />
+              <figcaption>
+                <b>How it works</b>
+                <span>One minute. From the button press to your family's phone.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       <section id="device" className="tint">
         <div className="wrap">
-          <div className="row">
+          <div className="row reveal">
             <div className="device-art">
               <DeviceDrawing />
             </div>
@@ -230,8 +270,8 @@ export default function Home() {
               <p className="kicker">The device</p>
               <h2>Works when your phone can't.</h2>
               <p>
-                A dead battery, a locked screen, a phone that's been taken or is out of reach. The SafeTag wearable has
-                its own mobile connection and its own GPS, and sits on a key ring or a bag zip.
+                A dead battery, a locked screen, a phone that's been taken or is out of reach. The SafeTag wearable is
+                keychain-size, with its own mobile connection and its own GPS, and sits on a key ring or a bag zip.
               </p>
               <p className="status">In development. The app does the same job using your phone today.</p>
               <ul className="spec">
@@ -246,6 +286,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <div className="marquee-band credits" aria-label="Where SafeTag comes from">
+        <Marquee items={CREDITS} speed={46} reverse />
+      </div>
 
       <section className="tint">
         <div className="wrap narrow faq">
