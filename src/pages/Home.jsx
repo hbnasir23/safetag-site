@@ -16,7 +16,7 @@ const NUMBERS = [
 ];
 
 const AUDIENCES = ['Students', 'Delivery riders', 'Commuters', 'Field workers', 'Elderly parents', 'Children', 'Night-shift staff', 'Solo travellers'];
-const CREDITS = ['NED University of Engineering & Technology', 'Ignite SPARK: concept approved', 'ICE Business Challenge 3.0', 'Built and tested in Karachi'];
+const CREDITS = ['NED University of Engineering & Technology', 'Ignite SPARK: concept approved', 'Built and tested in Karachi', 'Final-year engineering project'];
 
 const SPECS = [
   ['Own SIM', 'Sends alerts, and can call your contacts, with no phone involved.'],
