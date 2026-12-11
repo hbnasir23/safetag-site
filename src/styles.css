@@ -124,7 +124,11 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
 .numbers div { padding: 22px 20px 0 0; }
 .numbers b { display: block; font-family: "Archivo", sans-serif; font-size: clamp(30px, 4vw, 44px); font-weight: 800; color: var(--ink); letter-spacing: -0.03em; line-height: 1.1; }
 .numbers > div > span { font-size: 15px; color: var(--muted); }
-@media (max-width: 700px) { .numbers { grid-template-columns: 1fr 1fr; row-gap: 12px; } }
+@media (max-width: 700px) {
+  .numbers { grid-template-columns: 1fr 1fr; row-gap: 18px; column-gap: 16px; }
+  .numbers b { font-size: 28px; }
+  .numbers > div > span { font-size: 14px; line-height: 1.45; display: block; margin-top: 4px; }
+}
 
 /* ── Steps ── */
 .steps { list-style: none; counter-reset: step; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
@@ -357,6 +361,11 @@ textarea { min-height: 160px; resize: vertical; }
   .fc-sos { left: -2%; top: 4%; }
   .fc-contact { left: -2%; bottom: 4%; }
   .fc-gps { display: none; }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 30px; }
+  .hero-facts li { font-size: 12.5px; line-height: 1.35; }
+  .hero-facts b { font-size: 15px; }
+  .hero h1 { margin-bottom: 18px; }
+  .hero .actions .button { padding: 13px 20px; }
   .stage-device { left: 32%; top: 24%; width: 36%; }
 }
 
@@ -454,14 +463,18 @@ section + .marquee-band, .marquee-band + section { border-top: 0 !important; }
 @keyframes blink { 50% { opacity: .35; } }
 
 @media (max-width: 860px) {
-  .story { grid-template-columns: 1fr; gap: 0; }
-  .story-phone { top: 76px; z-index: 2; padding: 12px 0 16px; background: linear-gradient(var(--tint) 85%, transparent); }
-  .phone { max-width: 170px; border-radius: 30px; padding: 7px; }
-  .phone-screen { inset: 7px; border-radius: 24px; }
-  .phone-notch { top: 12px; width: 50px; height: 13px; margin-left: -25px; }
-  .scr { zoom: 0.58; }
-  .story-steps li, .story-steps li:first-child, .story-steps li:last-child { min-height: 46vh; }
-  .story-steps li.on { transform: none; }
+  .story { grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
+  .story-phone { position: static; }
+  .phone { max-width: 230px; border-radius: 36px; padding: 9px; }
+  .phone-screen { inset: 9px; border-radius: 28px; }
+  .phone-notch { top: 15px; width: 64px; height: 17px; margin-left: -32px; }
+  .scr { zoom: 0.8; }
+  .story-steps { display: grid; gap: 10px; }
+  .story-steps li, .story-steps li:first-child, .story-steps li:last-child { min-height: 0; padding: 16px 18px; border-radius: 16px; background: rgba(255, 255, 255, .5); border: 1px solid var(--line); opacity: .55; }
+  .story-steps li.on { opacity: 1; transform: none; background: var(--white); border-color: var(--ink); }
+  .story-steps h3 { font-size: 21px; margin-bottom: 6px; }
+  .story-steps p { font-size: 15.5px; }
+  .story-num { margin-bottom: 4px; font-size: 13px; }
 }
 
 /* ── Route map ── */
@@ -489,8 +502,9 @@ section + .marquee-band, .marquee-band + section { border-top: 0 !important; }
 .drum-toggle { position: absolute; right: 0; bottom: 0; font: inherit; font-size: 14px; font-weight: 700; color: #c9ced8; background: transparent; border: 1px solid #3a3f4a; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
 .drum-toggle:hover { border-color: #c9ced8; color: #fff; }
 @media (max-width: 700px) {
-  .drum-stage { height: 430px; perspective: 1000px; }
-  .drum { --w: 170px; }
+  .drum-stage { height: 340px; perspective: 900px; margin-top: 20px; }
+  .drum { --w: 130px; }
+  .drum-face img { border-radius: 18px; border-width: 5px; }
 }
 .watch-band { border-top: 1px solid #23262d !important; }
 
@@ -517,3 +531,11 @@ section + .marquee-band, .marquee-band + section { border-top: 0 !important; }
 .site-header.on-dark .nav a[aria-current="page"] { color: #fff; background: rgba(255, 193, 7, 0.2); }
 .site-header.on-dark .nav .button { background: var(--yellow); color: var(--ink); }
 .site-header.on-dark .menu-toggle { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+
+/* Phones: tighter spacing between sections */
+@media (max-width: 700px) {
+  section { padding: 60px 0; }
+  .row + .row { margin-top: 56px; }
+  .numbers-section { padding: 0 0 48px; }
+  .marquee-band { padding: 16px 0; }
+}

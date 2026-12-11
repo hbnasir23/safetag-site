@@ -76,6 +76,12 @@ export default function HowItWorks() {
   const items = useRef([]);
 
   useEffect(() => {
+    // Phones: no scroll-driven story; the screen cycles through the steps by itself.
+    if (window.matchMedia('(max-width: 860px)').matches) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+      const t = setInterval(() => setActive((a) => (a + 1) % STEPS.length), 3200);
+      return () => clearInterval(t);
+    }
     if (!('IntersectionObserver' in window)) return undefined;
     const io = new IntersectionObserver(
       (entries) => {
