@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { CONTACT_EMAIL } from '../content/site.js';
 
 const NAV = [
   { to: '/', label: 'Home', end: true },
@@ -94,6 +95,7 @@ function Footer() {
             <ul>
               <li><Link to="/about">About us</Link></li>
               <li><Link to="/contact">Contact us</Link></li>
+              <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
             </ul>
           </div>
           <div>

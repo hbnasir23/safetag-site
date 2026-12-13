@@ -5,6 +5,9 @@
  *  messages go to the inbox it was created for. */
 export const CONTACT_ACCESS_KEY = '245db6b4-ba97-473d-a40c-025c8686928b';
 
+/** The team's public inbox, shown in the footer and on the contact page. */
+export const CONTACT_EMAIL = 'safetag.sos@gmail.com';
+
 export const UPDATED = '12 October 2026';
 
 // `role` and `bio` are optional lines under the name. `photo` is a path under
@@ -12,7 +15,7 @@ export const UPDATED = '12 October 2026';
 export const TEAM = [
   { name: 'Haris Bin Nasir', photo: '/img/team/haris.jpg' },
   { name: 'Syed Muhammad Aun Zaidi', photo: '/img/team/aun.jpg' },
-  { name: 'Mariha Mehmood', photo: '/img/team/mariha.jpg' },
+  { name: 'Mariha Mahmood', photo: '/img/team/mariha.jpg' },
   { name: 'Batool Fatima', photo: '/img/team/batool.jpg' },
 ];
 

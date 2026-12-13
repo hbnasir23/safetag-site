@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
 import PageHead from '../components/PageHead.jsx';
-import { CONTACT_ACCESS_KEY } from '../content/site.js';
+import { CONTACT_ACCESS_KEY, CONTACT_EMAIL } from '../content/site.js';
 import { usePageTitle } from '../hooks.js';
 
 const TOPICS = ['General', 'Bug in the app', 'Feedback', 'Device', 'Family pack', 'Privacy'];
@@ -113,6 +113,10 @@ export default function Contact() {
             </form>
 
             <div className="aside">
+              <h3>Email us</h3>
+              <p>
+                Prefer your own email? Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              </p>
               <h3>In an emergency</h3>
               <p>
                 Don't use this form. Call your local emergency services. SafeTag is a test build and this inbox is not
