@@ -6,7 +6,7 @@
 export const CONTACT_ACCESS_KEY = '245db6b4-ba97-473d-a40c-025c8686928b';
 
 /** The team's public inbox, shown in the footer and on the contact page. */
-export const CONTACT_EMAIL = 'safetag.sos@gmail.com';
+export const CONTACT_EMAIL = 'safetagsos@gmail.com';
 
 export const UPDATED = '12 October 2026';
 

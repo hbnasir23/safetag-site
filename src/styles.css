@@ -539,3 +539,7 @@ section + .marquee-band, .marquee-band + section { border-top: 0 !important; }
   .numbers-section { padding: 0 0 48px; }
   .marquee-band { padding: 16px 0; }
 }
+
+/* "sos" in the address and email, in brand yellow */
+.site-footer .sy { color: var(--yellow, #ffc107); }
+.aside .sy { background: #ffc107; color: #16181d; border-radius: 3px; padding: 0 2px; }

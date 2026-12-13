@@ -115,7 +115,7 @@ export default function Contact() {
             <div className="aside">
               <h3>Email us</h3>
               <p>
-                Prefer your own email? Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                Prefer your own email? Write to <a href={`mailto:${CONTACT_EMAIL}`}>safetag<span className="sy">sos</span>@gmail.com</a>.
               </p>
               <h3>In an emergency</h3>
               <p>

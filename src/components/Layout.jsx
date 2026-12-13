@@ -95,7 +95,7 @@ function Footer() {
             <ul>
               <li><Link to="/about">About us</Link></li>
               <li><Link to="/contact">Contact us</Link></li>
-              <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+              <li><a href={`mailto:${CONTACT_EMAIL}`}>safetag<span className="sy">sos</span>@gmail.com</a></li>
             </ul>
           </div>
           <div>
